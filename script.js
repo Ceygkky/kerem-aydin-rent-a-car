@@ -11,7 +11,6 @@ const araclar = [
   { ad: "Ford Focus", yil: 2021, yakit: "Dizel", vites: "Manuel", fiyat: 1500, gorsel: "gorseller/ford-focus.jpg" },
   { ad: "Opel Astra", yil: 2022, yakit: "Benzin", vites: "Otomatik", fiyat: 1550, gorsel: "gorseller/opel-astra.jpg" },
   { ad: "Peugeot 3008", yil: 2022, yakit: "Dizel", vites: "Otomatik", fiyat: 2000, gorsel: "gorseller/peugeot-3008.jpg" }
-
 ];
 
 const liste = document.getElementById("arac-listesi");
@@ -23,7 +22,8 @@ for (const arac of araclar) {
   kartlar += '<img src="' + arac.gorsel + '" alt="' + arac.ad + '">';
   kartlar += '<h3>' + arac.ad + '</h3>';
   kartlar += '<p>' + arac.yil + ' · ' + arac.yakit + ' · ' + arac.vites + '</p>';
-  kartlar += '<p>Günlük ' + arac.fiyat + ' TL</p>';
+  kartlar += '<p>Günlük ' + arac.fiyat + ' TL <small>KDV dahil</small></p>';
+  kartlar += '<a class="bilgi-al" href="https://wa.me/905000000000?text=' + encodeURIComponent(arac.ad + ' hakkında bilgi almak istiyorum.') + '" target="_blank">Bilgi Al</a>';
   kartlar += '</div>';
 }
 
